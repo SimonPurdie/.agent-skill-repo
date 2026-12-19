@@ -1,0 +1,4 @@
+interface:
+  display_name: "New Project"
+  short_description: "Set up a project with GitHub and HBOX"
+  default_prompt: "Set up this folder as a new project with a private GitHub repo and basic HBOX integration."

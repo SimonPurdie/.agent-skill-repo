@@ -3,8 +3,12 @@
   "selectedEntries": [
     "pack:matt-engineering",
     "pack:matt-productivity",
+    "skill:brainstorm",
+    "skill:clankerskills",
     "skill:hbox-integration",
     "skill:logic-puzzle-toolbox",
+    "skill:nahida",
+    "skill:new-project",
     "skill:powershell",
     "skill:semantic-refactoring"
   ],
@@ -13,6 +17,16 @@
       "entryId": "pack:matt-engineering",
       "sourceRelativePath": "matt-engineering\\ask-matt",
       "destinationName": "ask-matt"
+    },
+    {
+      "entryId": "skill:brainstorm",
+      "sourceRelativePath": "brainstorm",
+      "destinationName": "brainstorm"
+    },
+    {
+      "entryId": "skill:clankerskills",
+      "sourceRelativePath": "clankerskills",
+      "destinationName": "clankerskills"
     },
     {
       "entryId": "pack:matt-engineering",
@@ -73,6 +87,16 @@
       "entryId": "skill:logic-puzzle-toolbox",
       "sourceRelativePath": "logic-puzzle-toolbox",
       "destinationName": "logic-puzzle-toolbox"
+    },
+    {
+      "entryId": "skill:nahida",
+      "sourceRelativePath": "nahida",
+      "destinationName": "nahida"
+    },
+    {
+      "entryId": "skill:new-project",
+      "sourceRelativePath": "new-project",
+      "destinationName": "new-project"
     },
     {
       "entryId": "skill:powershell",
@@ -155,7 +179,7 @@
       "destinationName": "writing-for-agents"
     }
   ],
-  "syncId": "eb1ae42a-0d03-457c-af85-b943348cd51f",
+  "syncId": "7f6ff594-02ac-4dfc-8d8d-928f5043fce9",
   "wslDistro": "Ubuntu",
   "wslHome": "/home/simon"
 }

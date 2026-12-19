@@ -54,6 +54,8 @@ Only `prompt` is required for a text Item. Nahida sorts by file creation time un
 
 Any format can attach images or HTML pages in `artifacts`. Both `artifacts` and `src` use paths relative to `artifacts/`. Use relative links within HTML pages. Check that the referenced files exist and the controls work before inviting the user to try them.
 
+Nahida automatically sizes embedded HTML up to 60% of the window height. Use `<!doctype html>` and let content determine the body height. For games, canvases or viewport-based layouts that need a specific height, set a positive integer such as `"height": 420` on the Item. This sets the initial height in pixels for all its HTML frames, overriding the automatic cap. Users can resize frames and scroll inside them.
+
 ## Build a custom response
 
 Nahida listens for reply text from the `src` frame only. It supplies the prompt, comment field, dismissal and copying. Send a self-contained answer when the user makes a selection, or an empty string to clear it. For example, a `custom` Item asking for a night sky colour could set `"src": "sky/index.html"` and use this page.
@@ -76,4 +78,6 @@ Nahida sends the last response text on frame load. Restore the controls from it 
 **TO PROMPT** copies replies and passage comments to the clipboard. Nahida marks copied Items answered immediately. The user can edit the text before sending it in chat. Work from the message they send. A copy event alone establishes no design decision, and a dismissal supplies no answer.
 
 - **Item replies** start with `[id]` and the prompt. Read the response and comment together. A single message may cover several Items and add new thoughts.
+- If context is missing, look up the exact Item ID in the project's `.nahida/history.jsonl`. Match the prompt to the Item snapshot in the relevant copy event. Inspect its options and follow `src` and `artifacts` under `.nahida/artifacts/` as needed. History stores paths, so files may have changed or disappeared. The user's chat message takes precedence over copied text. Ask only if a material ambiguity remains.
+- Users can choose **All → Restore to Feed** on a dismissed Item. A restore event reactivates it without erasing the dismissal.
 - **Passage feedback** quotes the original selection. Locate it in the named project file and account for intervening edits. Check for concurrent changes before writing and preserve them.

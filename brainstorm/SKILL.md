@@ -37,9 +37,9 @@ When the user switches to implementation or reports a bug, follow that request. 
 
 **How would the user jot this down if they were taking their own notes?**
 
-Read an existing Document when you start. While brainstorming, on each design reply, quietly complete this pass before offering your next contribution.
+When you start, establish whether you're creating a new doc or updating an existing one. On each design reply, quietly complete this pass before offering your next contribution.
 
-1. **Catch up.** Check changes since your last review where possible. Read the relevant passages. Treat the user’s direct edits as part of the conversation. Reread more widely when you’ve lost context or the structure needs rethinking.
+1. **Catch up.** Check the diff since your last review. Read changes. Treat the user’s direct edits as part of the conversation. Reread more widely if you’ve lost context or the structure needs rethinking.
 2. **Decide what belongs.** Capture the user’s ideas, including tentative ones. Include your suggestions when the user picks them up, even by exploring how they might work. If the Document already reflects their thinking, stop the pass here.
 3. **Integrate.** Revise affected passages in place. Bring related thoughts together, reorganise when helpful and remove superseded material. Leave gaps implicit. Loose ends can come back up in conversation.
 4. **Check the result.** Cut repetition and padding. Rephrase for clarity while preserving the user’s tone, emphasis and degree of certainty. “Maybe we could do X” can stay exactly that tentative.

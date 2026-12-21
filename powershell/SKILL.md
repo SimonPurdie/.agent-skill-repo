@@ -33,6 +33,7 @@ Use this workflow when authoring commands, one-liners, or script files.
   - Quote paths with spaces.
   - `-LiteralPath` does not expand wildcards (`*`, `?`); use `-Path` when wildcard expansion is intentional.
 - Native command invocation:
+  - Codex may omit `SystemRoot`, causing Node's `ncrypto::CSPRNG` assertion failure or WSL error `0x80110474`. If missing, set `$env:SystemRoot = 'C:\Windows'` before invoking the command.
   - Do not build one giant command string.
   - Use argument arrays and call operator `&`.
   - Example:

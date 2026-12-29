@@ -1,29 +1,30 @@
 ---
 name: spring-clean
-description: Hunt down clutter across the computer, sort dead from ongoing, and clear what you approve. Or name something new it should look for.
-argument-hint: "Nothing for a full clean, a drive or cranny to focus on, or a new kind of clutter to learn"
+description: Find clutter on the user's computer, report what can be removed, and remove what the user approves.
 disable-model-invocation: true
 ---
 
 # Spring clean
 
-Clutter piles up in more places than the user can remember. This skill does the remembering; how to hunt and clear is your call.
+Clutter builds up in more places than the user can keep track of. Find it across Windows and WSL, report it so the user can decide quickly, then remove what the user approves.
 
-- `crannies/` has one file per kind of clutter, holding what you'd otherwise miss about it. It's a starting point: look for clutter it doesn't cover too.
-- `decisions.md` holds what the user has chosen to keep, and why. It may not exist yet.
+## Saved knowledge
 
-Read and edit both in the source copy, `C:\Users\Simon\.agent-skill-repo\spring-clean` (`/mnt/c/Users/Simon/.agent-skill-repo/spring-clean` from WSL). The installed copy is generated, so it can lag and edits to it are lost.
+Knowledge from earlier cleans is in `.config/spring-clean/` in the **Windows** user folder. Agents in WSL use that same folder, not the one in the WSL home. Create anything missing.
 
-## Cleaning
+- `crannies/` has one file per kind of clutter, recording what a capable agent wouldn't know or would get wrong: surprising locations, lookalikes worth keeping, traps in removing it. Clutter with no file yet is still in scope.
+- `decisions.md` records what the user decided and **why**. Apply the reasoning to similar cases, not only to the item it was written about.
 
-Cover both Windows and WSL unless asked for less. Clear only what the user has approved.
+Update both as the work teaches something new or the user points something out. Check a real example before adding to a cranny.
 
-The user has lost track of most of this, so sizes and paths won't be enough to decide on. Tell them what each thing is, whether it looks **dead** or **ongoing**, and what would be lost with it. Let them approve the clearly dead in one go, and spend their attention on the uncertain ones.
+## Report
 
-Record what they choose to keep in `decisions.md`, with enough evidence to notice if the situation changes. Raise it again only when it has.
+Deliver this report before removing anything. Number every item so the user can answer by number.
 
-## Learning
+1. **Summary**: free space on each drive, and how much could be recovered.
+2. **Safe to remove**: items the evidence shows are finished with, where nothing unique would be lost. The user can approve this section as a whole. For each: location, size, what it is, and why it is safe.
+3. **Needs a decision**: items that may still matter or may hold the only copy of something. For each: location, size, what it is, when it was last used, what would be lost, and a recommendation. Investigate until the description would remind the user what the item was for.
+4. **Left alone**: a brief account of what is still in use or settled by an earlier decision.
+5. **Not checked**: anywhere skipped or unreadable, and why.
 
-When the user mentions something to look for, or a clean teaches you something, update the crannies. Look at a real example first. Write down only what a capable agent wouldn't know or would get wrong: surprising locations, lookalikes worth keeping, traps in clearing it.
-
-The repo is public. Crannies describe kinds of things; personal paths, project names and choices belong in `decisions.md`, which Git ignores.
+After removing the approved items, report the space actually recovered, anything that failed, and what was added to the saved knowledge.

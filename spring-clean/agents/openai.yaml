@@ -1,0 +1,5 @@
+interface:
+  display_name: "Spring Clean"
+  short_description: "Find and clear clutter across the computer"
+policy:
+  allow_implicit_invocation: false

@@ -62,6 +62,20 @@ pwsh -NoLogo -NoProfile -File <skill-folder>\scripts\integrate-project.ps1
 integration without local registration. A successful default invocation
 registers the Entry after verification.
 
+## Adding phone support
+
+When phone access is requested, read **Phone desktop** in `-ShowContract`.
+Keep the app on loopback. Reuse its existing web UI and Action when suitable.
+Add `"phone": { "action": "<action-id>" }` to the Entry and check
+`effective.phone` and `effective.sessions` with `-VerifyOnly`.
+
+Registration alone never publishes an app. On the HBOX PC, follow **Adding
+another app** in `docs/phone-launcher.md` in the HBOX repository. Review the
+full app's capabilities before appending an approval to the host's
+`remote.json`. If working only in the project, report the required host
+configuration and any untested steps. Do not claim that metadata validation
+proves phone access. Test the installed launcher, app requests and Back.
+
 ## Developing HBOX Native Applications
 
 A native HBOX application is a local web application whose launch and lifecycle are integrated with HBOX. This does not necessarily apply to any project or folder added to HBOX. When developing an HBOX native app, you should use STANDARD_FEATURES.md as a reference to the standard features that a native app should include.

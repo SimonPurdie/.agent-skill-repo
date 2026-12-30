@@ -1,5 +1,0 @@
-interface:
-  display_name: "HBOX Integration"
-  short_description: "Create and verify portable HBOX project metadata"
-policy:
-  allow_implicit_invocation: false

@@ -5,26 +5,28 @@ description: The user's skill repo locations, installation and sync. Use before 
 
 # Skill environment
 
-The user keeps user-level (global) skills in an authoritative repo at `C:\Users\Simon\.agent-skill-repo`.
+The user manages user-level (global) skills with their Clankerskills app. Its library is a list of links: some skills come from GitHub, others are read in place from folders on this PC.
 
-Windows and WSL `~/.agents/skills` trees are generated. The user's Clankerskills app replaces both entire trees using agent-skill-repo as the source of truth, so make every change in the repo and then sync. `~/.claude/skills` links to the generated Windows tree.
+Windows and WSL `~/.agents/skills` trees are generated. Every sync replaces both entire trees and overwrites edits made there, so change a skill at its source and then sync. `~/.claude/skills` links to the generated Windows tree.
 
-The repo `.skill-selector.json` tracks currently active skills and maps their sources to destinations - allowing skills in the repo to be organised in "packs" while maintaining a flat folder structure in the destination folders.
+`list` shows where each skill comes from:
 
-## Syncing
+- **A folder path**: edit the skill there. Skills the user looks after are in `C:\Users\Simon\.agent-skill-repo`; some live in the project they belong to.
+- **A GitHub path**: the skill belongs to someone else and has no editable copy here. Ask the user before replacing one with a local version.
 
-After changing skills in the repo, apply the change to Windows and WSL yourself:
+## Commands
 
 ```
-node "F:\hbox apps\clankerskills\dist\server\cli.js" sync
+node "F:\hbox apps\clankerskills\dist\server\cli.js" list
 ```
 
 From WSL, run the same command with `/mnt/e/nodejs/node.exe`. It works whether or not the app is open.
 
-- `status` previews a sync without changing anything. Run it first: a sync applies every pending repo change, not only yours.
-- A new skill stays inactive until you add `--activate NAME`. Activate the ones the user asked you to add; leave other inactive skills as they are. A pack is activated as a whole.
-- After removing or renaming an active skill, add `--deactivate OLD-NAME`.
-- If sync refuses because an active copy has edits missing from the repo, compare them and carry the edits into the repo. Use `--discard-edits` once everything worth keeping is there; ask the user when you can't tell.
+- `status` shows what a sync would change. Run it first: a sync applies every pending change, not only yours.
+- `sync` copies what is on to Windows and WSL.
+- `add LINK|FOLDER` adds a skill, or a pack when the link holds several. New skills start on. Put a new skill in `.agent-skill-repo` unless it belongs to a project, then add its folder.
+- `on NAME`, `off NAME` and `remove NAME` change the list. Leave skills the user did not mention as they are.
+- `update [NAME]` moves GitHub skills to their newest version. Run it only when the user asks for updates.
 
 The work is done when `status` reports `Up to date.`
 
